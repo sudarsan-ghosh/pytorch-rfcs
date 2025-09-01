@@ -1,10 +1,11 @@
 # [RFC-00xx] Add `torch.nn.DynamicTanh` (DyT) to PyTorch
 
-**Authors:** * @sudarsan-ghosh (Sudarsan Ghosh, SONY)
-
+**Authors:** 
+* @sudarsan-ghosh (Sudarsan Ghosh, SONY)
+* @rohit-kumar-manav (Rohit Kumar Manav, SONY)
 ## Overview
 **What’s being proposed**  
-Introduce `DynamicTanh` (DyT), a new activation module in `torch.nn` as a drop-in replacement for normalization layers (LayerNorm, RMSNorm) in Transformer-style architectures.
+Introduce `DynamicTanh` (DyT) (https://arxiv.org/pdf/2503.10622), a new activation module in `torch.nn` as a drop-in replacement for normalization layers (LayerNorm, RMSNorm) in Transformer-style architectures.
 
 **Why**  
 DyT is inspired by the finding that layer normalization in Transformers behaves similarly to a scaled tanh, featuring S‑shaped mappings. Injecting `tanh(α·x)` with learnable parameters often matches or surpasses the performance of standard models—with simpler, more efficient operations.
